@@ -1,0 +1,412 @@
+/* ============================================
+   Keyframe Animations
+   ============================================ */
+
+/* Float - gentle vertical oscillation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Pulse Glow - box-shadow pulsing effect */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.3), 0 0 24px rgba(139, 92, 246, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.5), 0 0 48px rgba(139, 92, 246, 0.2);
+  }
+}
+
+/* Shimmer - background-position shift */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Gradient Shift - moving gradient backgrounds */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Spin Slow - full rotation in 20s */
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Bounce In - elastic entry */
+@keyframes bounce-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Slide Up - fade in from below */
+@keyframes slide-up {
+  0% {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Typewriter - width reveal */
+@keyframes typewriter {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+/* Blink Caret - cursor blink for typewriter */
+@keyframes blink-caret {
+  0%, 100% {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #8b5cf6;
+  }
+}
+
+/* Envelope Open - 3D flap rotation */
+@keyframes envelope-open {
+  0% {
+    transform: rotateX(0deg);
+    transform-origin: top center;
+  }
+  100% {
+    transform: rotateX(-180deg);
+    transform-origin: top center;
+  }
+}
+
+/* Particle Float - organic floating path */
+@keyframes particle-float {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--float-x, 60px), var(--float-y, -120px)) scale(0.8);
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate(var(--float-end-x, 120px), var(--float-end-y, -240px)) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* Music Bar - visualizer scaleY oscillation */
+@keyframes music-bar {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  25% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.5);
+  }
+  75% {
+    transform: scaleY(0.8);
+  }
+}
+
+/* Glow Ring - rotating conic gradient border */
+@keyframes glow-ring {
+  0% {
+    background: conic-gradient(from 0deg, #8b5cf6, #06b6d4, #f43f5e, #8b5cf6);
+  }
+  100% {
+    background: conic-gradient(from 360deg, #8b5cf6, #06b6d4, #f43f5e, #8b5cf6);
+  }
+}
+
+/* Fade In - simple opacity fade */
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Scale In - zoom entry */
+@keyframes scale-in {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Wiggle - playful shake */
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-3deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+}
+
+/* ============================================
+   Animation Utility Classes
+   ============================================ */
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float 2.5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.4s ease-out forwards;
+}
+
+.animate-wiggle {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+.animate-envelope-open {
+  animation: envelope-open 0.8s ease-in-out forwards;
+}
+
+/* ============================================
+   Particle Effect
+   ============================================ */
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #8b5cf6, transparent);
+  animation: particle-float 4s ease-out infinite;
+  pointer-events: none;
+}
+
+.particle:nth-child(odd) {
+  background: radial-gradient(circle, #06b6d4, transparent);
+  --float-x: -80px;
+  --float-y: -150px;
+  --float-end-x: -140px;
+  --float-end-y: -280px;
+}
+
+.particle:nth-child(even) {
+  background: radial-gradient(circle, #f43f5e, transparent);
+  --float-x: 70px;
+  --float-y: -130px;
+  --float-end-x: 100px;
+  --float-end-y: -260px;
+}
+
+.particle:nth-child(3n) {
+  width: 4px;
+  height: 4px;
+  animation-duration: 5s;
+}
+
+.particle:nth-child(5n) {
+  width: 8px;
+  height: 8px;
+  animation-duration: 3.5s;
+}
+
+/* ============================================
+   Typewriter Effect
+   ============================================ */
+
+.typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #8b5cf6;
+  animation:
+    typewriter 3s steps(40, end) forwards,
+    blink-caret 0.75s step-end infinite;
+}
+
+.typewriter-done {
+  border-right-color: transparent;
+}
+
+/* ============================================
+   Music Bar Visualizer
+   ============================================ */
+
+.music-bar {
+  display: inline-block;
+  width: 3px;
+  height: 20px;
+  margin: 0 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(to top, #8b5cf6, #06b6d4);
+  transform-origin: bottom;
+  animation: music-bar 1s ease-in-out infinite;
+}
+
+.music-bar-1 {
+  animation-delay: 0s;
+}
+
+.music-bar-2 {
+  animation-delay: 0.15s;
+}
+
+.music-bar-3 {
+  animation-delay: 0.3s;
+}
+
+.music-bar-4 {
+  animation-delay: 0.45s;
+}
+
+.music-bar-5 {
+  animation-delay: 0.6s;
+}
+
+/* ============================================
+   Stagger Delay Utilities
+   ============================================ */
+
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+.stagger-7 { animation-delay: 0.35s; }
+.stagger-8 { animation-delay: 0.4s; }
+
+/* ============================================
+   Glow Ring Effect (for card borders)
+   ============================================ */
+
+.glow-ring-wrapper {
+  position: relative;
+  border-radius: 1rem;
+  padding: 2px;
+}
+
+.glow-ring-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, #8b5cf6, #06b6d4, #f43f5e, #8b5cf6);
+  animation: glow-ring 4s linear infinite;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glow-ring-wrapper:hover::before {
+  opacity: 1;
+}
+
+/* ============================================
+   Reduced Motion Support
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .particle {
+    display: none;
+  }
+}
